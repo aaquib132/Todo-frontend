@@ -13,7 +13,7 @@ function App() {
 
   const fetchTodos = async () => {
   try {
-    const res = await fetch('http://localhost:3006/todos');
+    const res = await fetch('https://todo-with-database-2.onrender.com/todos');
     if (!res.ok) throw new Error('Server error');
     
     const data = await res.json();
@@ -30,7 +30,7 @@ function App() {
   if (!text.trim()) return;
 
   try {
-    const res = await fetch('http://localhost:3006/todos', {
+    const res = await fetch('https://todo-with-database-2.onrender.com/todos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text })
@@ -49,7 +49,7 @@ function App() {
 
   const toggleTodo = async (id, completed) => {
     try {
-      const res = await fetch(`http://localhost:3006/todos/${id}`, {
+      const res = await fetch(`https://todo-with-database-2.onrender.com/todos/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ completed: !completed })
